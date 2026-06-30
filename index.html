@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Excel Fusion Agent</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Professional Excel Integration Agent</p>
+          <h1>多个 Excel 智能整合工具</h1>
+          <p class="subtitle">上传福费廷月报或多个 Excel 文件，自动汇总 Inward / Outward 总量，自定义字段预览并导出结果。</p>
+        </div>
+        <div class="agent-card" aria-label="构建代理状态">
+          <span class="agent-dot"></span>
+          <strong>Data Build Agent</strong>
+          <small>福费廷汇总 · 字段识别 · 预览导出</small>
+        </div>
+      </section>
+
+      <section class="panel upload-panel">
+        <label class="dropzone" for="excelFiles">
+          <input id="excelFiles" type="file" accept=".xlsx,.xls,.csv" multiple />
+          <span class="upload-icon">⬆</span>
+          <strong>拖入或选择多个 Excel / CSV 文件</strong>
+          <small>支持 .xlsx、.xls、.csv；文件会在浏览器本地解析，不上传服务器。</small>
+        </label>
+      </section>
+
+      <section class="grid">
+        <aside class="panel controls">
+          <h2>整合设置</h2>
+          <label>
+            合并方式
+            <select id="mergeMode">
+              <option value="union">保留所有字段（推荐）</option>
+              <option value="intersection">只保留共同字段</option>
+            </select>
+          </label>
+          <label>
+            搜索/筛选关键字
+            <input id="searchInput" type="search" placeholder="输入客户名、订单号、地区..." />
+          </label>
+          <div class="field-header">
+            <h3>选择显示字段</h3>
+            <button id="selectAll" type="button">全选</button>
+          </div>
+          <div id="columnPicker" class="column-picker empty">上传文件后自动生成字段</div>
+        </aside>
+
+        <section class="panel workspace">
+          <div class="toolbar">
+            <div>
+              <h2>整合预览</h2>
+              <p id="summary">等待上传文件</p>
+            </div>
+            <div class="actions"><button id="exportSummary" type="button" disabled>导出汇总</button><button id="exportCsv" type="button" disabled>导出明细 CSV</button></div>
+          </div>
+          <section class="summary-cards" aria-label="福费廷关键汇总">
+            <article class="metric-card inward">
+              <span>Inward 总量</span>
+              <strong id="inwardTotal">—</strong>
+              <small>PRINCIPAL AMT</small>
+            </article>
+            <article class="metric-card outward">
+              <span>Outward 总量</span>
+              <strong id="outwardTotal">—</strong>
+              <small>PRINCIPAL AMT - DISCOUNT INTERESTS</small>
+            </article>
+            <article class="metric-card neutral">
+              <span>识别状态</span>
+              <strong id="summaryStatus">等待上传</strong>
+              <small id="summaryHint">上传后自动识别方向和金额字段</small>
+            </article>
+          </section>
+          <div id="fileList" class="file-list"></div>
+          <div class="table-wrap">
+            <table id="previewTable">
+              <thead></thead>
+              <tbody>
+                <tr><td class="placeholder">请先上传 Excel 文件</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
